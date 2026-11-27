@@ -1,62 +1,76 @@
-"use client";
-import { useState } from "react";
-
-const MEMBERS = [
-  { name: "Mubarak Sadiq", service: "NIS/2021/001", rank: "ASI II", station: "Gombe HQ", phone: "0906 977 9044" },
-  { name: "Abdulrahman Abubakar", service: "NIS/2021/002", rank: "ASI II", station: "Gombe HQ", phone: "0803 000 0002" },
-  { name: "Usman Abdullahi", service: "NIS/2021/003", rank: "ASI I", station: "Billiri", phone: "0803 000 0003" },
-  { name: "Fatima Musa", service: "NIS/2021/004", rank: "IC", station: "Kaltungo", phone: "0803 000 0004" },
-  { name: "Ibrahim Yusuf", service: "NIS/2021/005", rank: "ASI II", station: "Gombe HQ", phone: "0803 000 0005" },
-  { name: "Zainab Ali", service: "NIS/2021/006", rank: "ASI II", station: "Bajoga", phone: "0803 000 0006" },
-  { name: "Musa Danjuma", service: "NIS/2021/007", rank: "ASI I", station: "Gombe HQ", phone: "0803 000 0007" },
-  { name: "Hauwa Ibrahim", service: "NIS/2021/008", rank: "IC", station: "Kumo", phone: "0803 000 0008" },
+// app/members/page.tsx
+const executives = [
+  { name: "Abdulrahman Abubakar", role: "Chairman" },
+  { name: "Stephen Shehu", role: "Vice Chairman" },
+  { name: "Mubarak Sadiq", role: "Secretary" },
+  { name: "Usman Abubakar", role: "Vice Secretary" },
+  { name: "Paul Wakawa", role: "Treasurer" },
+  { name: "Usman Musa Zakariyya", role: "PRO" },
 ];
 
-export default function Members() {
-  const [search, setSearch] = useState("");
+const members = [
+  "Mubarak Sadiq", "Isah Paul Wakawa", "Ibrahim Lawan Muazu",
+  "Abdulrahman Abubakar", "Umar Adamu", "Ali Yahaya El-Nafaty",
+  "Usman Musa Zakariyya", "Lukuman Idris", "Mohammed Usaini",
+  "Usman Musa Umar Kumo", "Yakubu Yusuf Nuhu", "Sani Garba Hamma",
+  "Ibrahim Muhammad", "Abraham Moses", "Aliyu Abdullahi Bajoga",
+  "Julius Jesse", "Yahaya Yakubu", "Muhammad Mudassir Abdurrahaman",
+  "Yahya Aliyu", "Janeth Yakubu", "Usman Abubakar",
+  "Isa Usman", "Stephen Shehu", "Musa Usman",
+  "Muhammed Umar Garba", "Patience Paul", "Sadiqu Adamu",
+  "Samaila Abubakar", "Abdulaziz Bello", "Abubakar Ismail Sadiq",
+  "Idris Saidu", "Mabel Ismail Magaji", "Ibrahim Abubakar Abdullahi",
+  "Abbakar Kumo", "Solomon Danladi", "Jordan Zubairu",
+  "Sani Yusuf", "Dalhatu Amale Bello", "Uzairu Ibrahim Hassan",
+  "Bashir Musa Auta", "Lukuman Isah Adamu", "Abdulbasid Danladi",
+  "Faruk Jibril", "Mahiru Muhammed Bello", "Ahmad Abubakar Kumo",
+  "Umar Yakubu Abdullahi", "Adamu Isa", "Ahmed Abubakar",
+  "Bashir Abubakar", "Gabriel Kefas", "Najib Magaji",
+  "Adiel Ewan", "Sani Alhassan", "Henry Kalayi Hassan",
+  "Lukseni Shadrach Katai", "Abdullahi Saleh Dayar", "Mary Adams",
+  "Mohammed Abdullahi", "Abubakar Abdullahi", "Adamu Lawan",
+  "Musa Bappah", "Ahmad Babayo Muhammad",
+];
 
-  const filtered = MEMBERS.filter((m) =>
-    m.name.toLowerCase().includes(search.toLowerCase()) ||
-    m.service.toLowerCase().includes(search.toLowerCase()) ||
-    m.station.toLowerCase().includes(search.toLowerCase())
-  );
-
+function Initials({ name }: { name: string }) {
+  const parts = name.split(" ");
+  const initials = (parts[0]?.[0] || "") + (parts[1]?.[0] || "");
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-green-800 text-white px-6 py-4 flex justify-between items-center">
-        <h1 className="font-bold text-xl">NIS-21 CARECIRCLE</h1>
-        <a href="/dashboard" className="bg-white text-green-800 px-4 py-2 rounded-full font-bold text-sm">Back to Dashboard</a>
-      </header>
+    <div className="w-20 h-20 rounded-full bg-emerald-700 flex items-center justify-center text-white text-2xl font-bold mx-auto">
+      {initials.toUpperCase()}
+    </div>
+  );
+}
 
-      <main className="max-w-6xl mx-auto px-6 py-8">
-        <h2 className="text-3xl font-black text-green-900">Members</h2>
-        <p className="text-gray-500 mt-1">86 Active Members • NIS-21 Gombe</p>
+export default function MembersPage() {
+  return (
+    <div className="min-h-screen bg-white p-6 max-w-6xl mx-auto">
+      <h1 className="text-3xl font-bold text-center">NIS-21 CARECIRCLE Members</h1>
+      <p className="text-center text-gray-600 mt-2">62 Members - We Care For Each Other</p>
 
-        <input
-          type="text"
-          placeholder="Search by name, service number, or station..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full mt-6 border rounded-full px-5 py-3 bg-white"
-        />
+      <h2 className="text-2xl font-bold mt-10 mb-4">Executives</h2>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {executives.map((e) => (
+          <div key={e.name} className="border rounded-xl p-4 text-center shadow">
+            <Initials name={e.name} />
+            <p className="font-bold mt-3">{e.name}</p>
+            <p className="text-emerald-700 text-sm font-semibold">{e.role}</p>
+            <p className="text-xs text-gray-400 mt-1">Photo coming soon</p>
+          </div>
+        ))}
+      </div>
 
-        <div className="grid md:grid-cols-2 gap-4 mt-6">
-          {filtered.map((m) => (
-            <div key={m.service} className="bg-white rounded-2xl p-5 shadow-sm border flex justify-between items-center">
-              <div>
-                <p className="font-bold text-lg">{m.name}</p>
-                <p className="text-gray-500 text-sm">{m.service} • {m.rank}</p>
-                <p className="text-gray-500 text-sm">{m.station} • {m.phone}</p>
-              </div>
-              <span className="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">Active</span>
+      <h2 className="text-2xl font-bold mt-10 mb-4">All Members (62)</h2>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {members.map((name) => (
+          <div key={name} className="border rounded-lg p-3 text-center">
+            <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold mx-auto">
+              {name.split(" ")[0]?.[0]}{name.split(" ")[1]?.[0]}
             </div>
-          ))}
-        </div>
-
-        {filtered.length === 0 && (
-          <p className="text-center text-gray-500 mt-10">No member found for "{search}"</p>
-        )}
-      </main>
+            <p className="text-sm font-medium mt-2">{name}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
