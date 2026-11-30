@@ -13,8 +13,8 @@ export default function Home() {
 
       {/* MAIN CENTER SECTION */}
       <div style={{ textAlign: 'center', padding: '60px 20px 30px 20px' }}>
-        <p style={{ color: '#063619', fontWeight: 'bold', letterSpacing: '3px', fontSize: '14px', margin: '0 0 10px 0' }}>NIGERIA IMMIGRATION SERVICE</p>
-        <p style={{ color: '#666', fontSize: '13px', letterSpacing: '2px', margin: '0 0 25px 0' }}>GOMBE STATE COMMAND</p>
+        <p style={{ color: '#084b23', fontWeight: 'bold', letterSpacing: '3px', fontSize: '24px', margin: '0 0 10px 0' }}>2021 INTAKE</p>
+        <p style={{ color: '#666', fontSize: '13px', letterSpacing: '2px', margin: '0 0 25px 0' }}>CARECIRCLE STAFFS</p>
 
         {/* VERY BIG TITLE */}
         <h1 style={{ fontSize: '72px', lineHeight: '1', margin: '0', fontWeight: '900' }}>
@@ -24,7 +24,7 @@ export default function Home() {
 
         <h2 style={{ fontSize: '28px', color: '#14532d', margin: '25px 0 10px 0' }}>We Care For Each Other.<br />Humanity, Care, and Support.</h2>
         <p style={{ color: '#555', fontSize: '16px', maxWidth: '600px', margin: '0 auto 30px auto', lineHeight: '1.6' }}>
-          Caring for all NIS-21 Officers and their families in Gombe State.
+          Caring for 21 In Take Officers and their families in Gombe State.
           Together we support each other in health, welfare, and unity.
         </p>
 
